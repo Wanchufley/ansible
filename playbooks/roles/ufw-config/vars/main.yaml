@@ -1,0 +1,4 @@
+---
+ssh_port: 22
+allow_ssh: true  # Set to false if SSH is not needed
+local_subnet: "192.168.178.0/24"  # Adjust to match your home network

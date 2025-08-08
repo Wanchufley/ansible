@@ -1,0 +1,22 @@
+- hosts: "*"
+  become: yes
+#  vars_files:
+#    - /etc/ansible/playbooks/secrets.yml  # Specify path to the secrets file
+  tasks:
+    - name: Update and upgrade packages
+      apt:
+        update_cache: yes
+        upgrade: "yes"
+      register: apt_output
+
+    - name: Show update results
+      debug:
+        var: apt_output
+        
+    - name: Remove unused packages
+      apt:
+        autoremove: yes
+
+    - name: Clean up APT cache
+      apt:
+        autoclean: yes

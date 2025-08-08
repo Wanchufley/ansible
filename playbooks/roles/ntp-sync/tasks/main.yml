@@ -1,0 +1,23 @@
+---
+- name: Install Chrony (NTP client)
+  ansible.builtin.package:
+    name: chrony
+    state: present
+
+- name: Configure NTP server
+  ansible.builtin.lineinfile:
+    path: /etc/chrony/chrony.conf
+    regexp: '^pool '
+    line: "pool {{ ntp_server }} iburst"
+    state: present
+  notify: Restart Chrony
+
+- name: Set system timezone
+  community.general.timezone:
+    name: "{{ timezone }}"
+
+- name: Enable and start Chrony service
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: yes

@@ -1,0 +1,6 @@
+---
+- name: Start arr-stack
+  community.docker.docker_compose:
+    project_src: /home/ubuntu/docker-compose/arr-stack
+    state: present
+    restarted: true

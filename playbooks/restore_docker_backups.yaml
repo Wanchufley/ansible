@@ -1,0 +1,6 @@
+---
+- name: Restore Docker container backups into proper directories
+  hosts: ansible-test
+  become: yes
+  roles:
+    - restore_docker_backups

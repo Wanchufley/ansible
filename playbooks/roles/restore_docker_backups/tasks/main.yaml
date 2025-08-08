@@ -1,0 +1,38 @@
+--- 
+- name: Ensure destination folders exist for stacked services
+  ansible.builtin.file:
+    path: "{{ restore_destination }}/{{ service }}"
+    state: directory
+    mode: '0755'
+  loop: "{{ stacked_services | dict2items }}"
+  loop_control:
+    loop_var: item
+  with_items: "{{ item.value }}"
+  when: item.value is iterable
+
+- name: Ensure destination folders exist for standalone services
+  ansible.builtin.file:
+    path: "{{ restore_destination }}/{{ item }}"
+    state: directory
+    mode: '0755'
+  loop: "{{ standalone_services }}"
+
+- name: Copy backups for stacked services
+  ansible.builtin.copy:
+    src: "{{backup_source}}/{{ service }}/"
+    dest: "{{ restore_destination }}/{{ item.key }}/{{ service }}/"
+    mode: '0644'
+    remote_src: yes
+  loop: "{{ stacked_services | dict2items }}"
+  loop_control:
+    loop_var: item
+  with_items: "{{ item.value }}"
+  when: item.value is iterable
+
+- name: Copy backups for standalone services
+  ansible.builtin.copy:
+    src: "{{ backup_source }}/{{ item }}/"
+    dest: "{{ restore_destination }}/{{ item }}/"
+    mode: '0644'
+    remote_src: yes
+  loop: "{{ standalone_services }}"

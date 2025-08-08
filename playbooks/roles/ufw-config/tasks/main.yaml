@@ -1,0 +1,43 @@
+---
+- name: Install UFW
+  apt:
+    name: ufw
+    state: present
+  become: true
+
+- name: Allow SSH (optional, for remote management)
+  ufw:
+    rule: allow
+    port: "{{ ssh_port }}"
+    proto: tcp
+  when: allow_ssh
+  notify: Reload UFW
+
+- name: Allow all outgoing traffic
+  ufw:
+    default: allow
+    direction: outgoing
+  notify: Reload UFW
+
+- name: Deny all incoming traffic by default
+  ufw:
+    default: deny
+    direction: incoming
+  notify: Reload UFW
+
+- name: Allow all traffic from local network
+  ufw:
+    rule: allow
+    src: "{{ local_subnet }}"
+  notify: Reload UFW
+
+- name: Allow all traffic from Tailscale network
+  ufw:
+    rule: allow
+    src: "100.64.0.0/10"
+  notify: Reload UFW
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+  notify: Reload UFW

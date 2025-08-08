@@ -1,0 +1,24 @@
+backup_source: "/mnt/data/backups/docker-backup/tmp-for-restore"
+restore_destination: "/home/serveradmin/docker"
+
+# Define which services belong to which stacks
+stacked_services:
+  arr-stack:
+    - bazarr
+    - radarr
+    - sonarr
+    - jellyseer
+    - gluetun
+    - qbittorrent
+    - prowlarr
+  monitoring-stack:
+    - uptime-kuma-data
+
+# Define standalone services
+standalone_services:
+  - code-server
+  - gitea
+  - netbootxyz
+  - npm
+  - pihole
+  - vaultwarden

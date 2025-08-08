@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: xrx
+  description: Ansible role to configure UFW for secure but accessible local services
+  license: MIT
+  min_ansible_version: "2.9"
+  platforms:
+    - name: Ubuntu/Debian
+      versions:
+        - all
+  galaxy_tags:
+    - security
+    - firewall
+dependencies: []

@@ -1,0 +1,13 @@
+---
+- name: Check UFW status on all machines
+  hosts: all
+  become: true
+  tasks:
+    - name: Get UFW status
+      command: ufw status verbose
+      register: ufw_status
+      ignore_errors: yes
+
+    - name: Show UFW status
+      debug:
+        var: ufw_status.stdout

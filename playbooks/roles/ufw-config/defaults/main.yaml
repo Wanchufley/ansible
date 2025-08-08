@@ -1,0 +1,4 @@
+---
+ssh_port: 22
+allow_ssh: true
+local_subnet: "192.168.178.0/24"

@@ -1,0 +1,6 @@
+---
+- name: Configure UFW on all systems
+  hosts: all
+  become: true
+  roles:
+    - ufw-config

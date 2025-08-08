@@ -1,0 +1,15 @@
+- hosts: "*"
+  become: yes
+  tasks:
+    - name: Disable password authentication
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        line: "PasswordAuthentication no"
+        state: present
+        regexp: "^PasswordAuthentication"
+        backrefs: yes
+    - name: Restart SSH service
+      systemd:
+        name: sshd
+        state: restarted
+

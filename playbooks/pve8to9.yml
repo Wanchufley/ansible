@@ -1,0 +1,40 @@
+---
+- name: Upgrade Debian Bookworm to Trixie and Proxmox VE 9
+  hosts: proxmox
+  become: yes
+  gather_facts: yes
+
+  tasks:
+    - name: Update Debian repo entries from Bookworm to Trixie
+      ansible.builtin.replace:
+        path: "{{ item }}"
+        regexp: 'bookworm'
+        replace: 'trixie'
+      loop:
+        - /etc/apt/sources.list
+        - /etc/apt/sources.list.d/pve-enterprise.list
+      ignore_errors: yes  # In case some files don't exist
+
+    - name: Add Proxmox VE 9 no-subscription repository
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/proxmox.sources
+        content: |
+          Types: deb
+          URIs: http://download.proxmox.com/debian/pve
+          Suites: trixie
+          Components: pve-no-subscription
+          Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Update package index
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Upgrade system to Debian Trixie + Proxmox VE 9
+      ansible.builtin.apt:
+        upgrade: dist
+        autoremove: yes
+        autoclean: yes
+

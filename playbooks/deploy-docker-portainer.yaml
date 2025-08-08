@@ -1,0 +1,8 @@
+---
+- name: Install Docker and Portainer on Ubuntu 
+  hosts: tests
+  become: true
+  roles:
+    - docker-install
+    - portainer-deploy
+  

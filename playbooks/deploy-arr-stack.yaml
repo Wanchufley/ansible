@@ -1,0 +1,6 @@
+---
+- name: Install arr-stack with gluetun  
+  hosts: tests
+  become: true
+  roles:
+    - arr-stack-deploy

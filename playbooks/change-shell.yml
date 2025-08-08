@@ -1,0 +1,7 @@
+- hosts: "*"
+  become: yes
+  tasks:
+    - name: Ensure /bin/bash is the default shell for serveradmin
+      user:
+        name: serveradmin
+        shell: /bin/bash

@@ -1,0 +1,55 @@
+- hosts: all
+  become: yes
+  vars_files:
+    - /etc/ansible/playbooks/secrets.yml
+  tasks:
+    - name: Ensure /etc/sudoers.d directory exists (exclude pve-homelab)
+      file:
+        path: /etc/sudoers.d
+        state: directory
+        mode: '0750'   
+
+    - name: Ensure sudo is installed (exclude pve-homelab)
+      apt:
+        name: sudo
+        state: present
+
+    - name: Create a new user "serveradmin" (exclude pve-homelab)
+      user:
+        name: serveradmin
+        password: "{{ serveradmin_password }}"
+        state: present
+        create_home: yes  # Ensures a home directory is created
+
+    - name: Ensure .ssh directory exists for serveradmin (exclude pve-homelab)
+      file:
+        path: /home/serveradmin/.ssh
+        state: directory
+        owner: serveradmin
+        group: serveradmin
+        mode: 0700
+    - name: Add SSH public key to serveradmin authorized_keys
+      copy:
+        content: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+        dest: /home/serveradmin/.ssh/authorized_keys
+        owner: serveradmin
+        group: serveradmin
+        mode: 0600
+
+    - name: Ensure sudo privileges file exists for "serveradmin" (exclude pve-homelab)
+      copy:
+        content: ""
+        dest: /etc/sudoers.d/serveradmin
+        mode: '0440'
+
+    - name: Add "serveradmin" to sudoers with NOPASSWD (exclude pve-homelab)
+      lineinfile:
+        path: /etc/sudoers.d/serveradmin
+        line: "serveradmin ALL=(ALL) NOPASSWD:ALL"
+        state: present
+
+    - name: Restart SSH service (exclude pve-homelab)
+      systemd:
+        name: sshd
+        state: restarted
+
